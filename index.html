@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Martinez, Data Analyst</title>
+<meta name="description" content="Portfolio of Carlos Martinez: three case studies on public data about fuel, electricity and taxis, from raw source to recommendation.">
+<meta property="og:title" content="Carlos Martinez, Data Analyst">
+<meta property="og:description" content="Three case studies on public data about fuel, electricity and taxis, from raw source to recommendation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carlosmartinez93.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc917'/%3E%3Cpath d='M7 25V15h4v10zm7 0V7h4v18zm7 0V11h4v14z' fill='%2316181d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--yellow:#ffc917;--black:#16181d;
+  --bg:light-dark(#fff,#16181d);--ink:light-dark(#16181d,#f3f3f0);--soft:light-dark(#565b66,#b3b7c0);
+  --blue:light-dark(#1748c9,#8fb0ff);--on-blue:light-dark(#fff,#10131a);--quiet:light-dark(#e6e8ec,#343842)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+h2{font-size:clamp(28px,3.8vw,42px);font-weight:900}
+h3{font-size:18px;font-weight:800;margin:0 0 4px}
+p{margin:0;max-width:62ch}
+
+/* Hero: the fuel price sign is the only illustrated piece on the page */
+.hero{background:var(--yellow);color:var(--black);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}
+.intro{padding-block:72px 80px;align-self:center}
+.intro p{font-size:20px;margin-top:22px;max-width:44ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:6px 20px;border-radius:4px;font-weight:800;text-decoration:none;border:2px solid currentColor}
+.hero .btn{color:var(--black)}.hero .btn.main{background:var(--black);border-color:var(--black);color:#fff}
+.hero :focus-visible{outline-color:var(--black)}
+.totem{align-self:end;padding-top:52px;width:min(390px,100%);justify-self:end;display:block;color:#fff;text-decoration:none}
+.sign{background:var(--black);border-radius:14px 14px 4px 4px;padding:22px 24px 12px}
+.sign header{font-weight:800;font-size:19px;line-height:1.25;padding-bottom:16px}
+.sign dl{margin:0}
+.sign dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:2px solid #3a3e48;padding:12px 0 8px}
+.sign dt{font-weight:600;font-size:18px;line-height:1.2}
+.sign dd{margin:0;font-weight:900;font-size:clamp(42px,5vw,54px);line-height:1.1;color:var(--yellow);font-variant-numeric:tabular-nums}
+.date{background:#fff;color:var(--black);font-size:15px;line-height:1.4;padding:12px 24px}
+.posts{display:flex;justify-content:space-between;padding-inline:44px}
+.posts i{width:26px;height:64px;background:var(--black)}
+
+.case{padding-block:84px}
+.case+.case{border-top:2px solid var(--quiet)}
+.case .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:center}
+.case:nth-of-type(even) .fig{order:-1}
+.lead{margin-top:18px}
+.do{margin-top:26px}
+.stack{color:var(--soft);font-size:16px;margin-top:22px}
+.go{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px;align-items:center}
+.go a:not(.btn){font-weight:600;padding-block:10px}
+.go .btn{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+figure{margin:0}
+figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
+.src{font-size:14px;color:var(--soft);margin-top:14px}
+
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:470px}
+.map div{aspect-ratio:1/.86;background:var(--quiet);display:grid;place-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.2;border-radius:3px}
+.map small{display:block;font-weight:400;font-size:13px}
+.map .yes{background:var(--blue);color:var(--on-blue)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-top:16px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:8px;vertical-align:-1px;background:var(--quiet)}
+.key .y::before{background:var(--blue)}
+
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:310px}
+.cols div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px}
+.cols b{font-size:15px;font-weight:800}
+.cols i{background:var(--quiet);min-height:2px}
+.cols .on i{background:var(--blue)}
+.cols span{padding-top:6px;color:var(--soft)}
+
+.rows{display:grid;gap:18px}
+.rows p{display:flex;justify-content:space-between;font-weight:800;margin-bottom:5px;max-width:none}
+.rows p span{font-weight:400;color:var(--soft)}
+.bar{display:flex;height:50px}
+.bar i{background:var(--quiet)}
+.bar i+i{background:var(--blue)}
+
+.about{background:var(--yellow);color:var(--black);padding-block:72px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 64px}
+.about p+p{margin-top:14px}
+.about .btn{color:var(--black)}
+.about .btn.main{background:var(--black);border-color:var(--black);color:#fff}
+.about :focus-visible{outline-color:var(--black)}
+.tools{margin:0;display:grid;gap:14px}
+.tools dt{font-weight:800}.tools dd{margin:0}
+
+@media(max-width:820px){
+  .hero .wrap,.case .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:0}.intro{padding-block:48px 0}.totem{justify-self:center;padding-top:40px}
+  .case{padding-block:60px}.case .wrap{gap:36px}.case:nth-of-type(even) .fig{order:0}
+  .cols{height:250px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="intro">
+    <h1>Carlos Martinez, data analyst</h1>
+    <p>I take public data from the source, model it, test it and turn it into a recommendation. I also say what the data cannot support.</p>
+    <nav class="links" aria-label="Main links">
+      <a class="btn main" href="#cases">See the three cases</a>
+      <a class="btn" href="https://www.linkedin.com/in/carlos-henrique-calvo-martinez-044ab9124/">LinkedIn</a>
+      <a class="btn" href="https://github.com/carlosMartinez93">GitHub</a>
+    </nav>
+  </div>
+  <a class="totem" href="https://carlosmartinez93.github.io/Fuel_Weather_ELT/dashboard/" aria-label="Open the fuel price dashboard">
+    <div class="sign">
+      <header>Median price in Brazil, R$ per liter</header>
+      <dl>
+        <div><dt>Regular gasoline</dt><dd id="gasoline">6.49</dd></div>
+        <div><dt>Ethanol</dt><dd id="ethanol">4.49</dd></div>
+        <div><dt>Diesel S10</dt><dd id="diesel_s10">6.99</dd></div>
+      </dl>
+    </div>
+    <div class="date">ANP survey, week of <span class="week">Dec 14, 2026</span>, processed by my pipeline.</div>
+    <div class="posts"><i></i><i></i></div>
+  </a>
+</div></header>
+
+<main id="cases">
+<section class="case"><div class="wrap">
+  <div>
+    <h2>Ethanol is the better buy in <span id="n">9</span> states this week</h2>
+    <p class="lead">The dashboard tracks gasoline, ethanol and diesel in about 400 Brazilian cities. I also tested whether rainfall in sugarcane regions helps explain prices. Across 90 combinations of state, product and time lag, none held up after seasonal adjustment.</p>
+    <div class="do"><h3>Recommendation</h3>
+    <p>Drivers of flex-fuel cars should compare prices in their own state, because the national figure hides the difference. I would not use weekly rainfall to predict pump prices.</p></div>
+    <p class="stack">Python, BigQuery, dbt and GitHub Actions</p>
+    <div class="go">
+      <a class="btn" href="https://carlosmartinez93.github.io/Fuel_Weather_ELT/dashboard/">Open the dashboard</a>
+      <a href="https://github.com/carlosMartinez93/Fuel_Weather_ELT">Code on GitHub</a>
+      <a href="https://carlosmartinez93.github.io/Fuel_Weather_ELT/">dbt docs</a>
+    </div>
+  </div>
+  <figure class="fig">
+    <figcaption>Ethanol price as a percentage of the gasoline price</figcaption>
+    <div class="map" id="map"></div>
+    <div class="key"><span class="y">Below 70%, ethanol is the better buy</span><span>70% or more</span></div>
+    <p class="src">ANP (Brazil's fuel regulator), week of <span class="week">Dec 14, 2026</span>. The 70% rule is an approximation and varies by car. n/a: no data that week.</p>
+  </figure>
+</div></section>
+
+<section class="case"><div class="wrap">
+  <div>
+    <h2>Power cost in Brazil’s Southeast went from R$&nbsp;1 to R$&nbsp;516 in 2024</h2>
+    <p class="lead">The peak came in October, after months of low river inflow to the reservoirs. But October is not a rule: from 2021 to 2025, the most expensive month changed almost every year. What repeated in all five years was lower cost in the 5 AM to 1 PM hours and on Sundays.</p>
+    <div class="do"><h3>Recommendation</h3>
+    <p>Companies that buy in the free market should time contracts by reservoir storage and river inflow, not by the calendar. Moving load from the evening to the morning was worth about R$&nbsp;172/MWh in September and October, against R$&nbsp;3 in the first half of the year. It only pays off for companies exposed to the hourly price.</p></div>
+    <p class="stack">Python, BigQuery, dbt, GitHub Actions, Power BI and Plotly Dash</p>
+    <div class="go">
+      <a class="btn" href="https://github.com/carlosMartinez93/ons-energy-pipeline">View the project</a>
+      <a href="https://github.com/carlosMartinez93/brazil-energy-matrix">Electricity mix, 2016 to 2025</a>
+    </div>
+  </div>
+  <figure class="fig">
+    <figcaption>Marginal operation cost in the Southeast/Center-West grid, 2024 monthly average in R$/MWh</figcaption>
+    <div class="cols" id="cmo"></div>
+    <p class="src">Open data from ONS, Brazil’s grid operator. Marginal cost is the basis for the spot price, not what appears on an electricity bill.</p>
+  </figure>
+</div></section>
+
+<section class="case"><div class="wrap">
+  <div>
+    <h2>Nearly all of NYC’s taxi growth came from app-booked trips</h2>
+    <p class="lead">Yellow taxi trips rose 7.4% in 2024. Metered trips stayed flat (+0.1%), while app-booked trips with an upfront price went from 1.0 to 3.7 million. They arrive with no passenger count, so a common cleaning filter was erasing the whole channel.</p>
+    <div class="do"><h3>Recommendation</h3>
+    <p>A fleet should pilot app-booked trips to fill idle time, starting with Brooklyn and the Bronx, where they already make up 46% and 40% of pickups. It should also judge zones by revenue per hour: airports look weak per mile, but they earn more than Manhattan per occupied hour.</p></div>
+    <p class="stack">Python, DuckDB, SQL and Power BI</p>
+    <div class="go">
+      <a class="btn" href="https://github.com/carlosMartinez93/nyc-taxi-analytics">View the project</a>
+      <span>Code and report coming soon</span>
+    </div>
+  </div>
+  <figure class="fig">
+    <figcaption>Valid yellow taxi trips per year, in millions</figcaption>
+    <div class="rows" id="taxi"></div>
+    <div class="key"><span>Metered</span><span class="y">App-booked</span></div>
+    <p class="src">NYC TLC, 119 million raw records from 2022 to 2024.</p>
+  </figure>
+</div></section>
+</main>
+
+<footer class="about"><div class="wrap">
+  <div>
+    <h2>An electrical engineer who moved into data</h2>
+    <p class="lead">I have 4+ years of data work across finance, marketing and revenue operations. Because of my degree, energy is where I go deepest. I live in Rio de Janeiro.</p>
+    <div class="links">
+      <a class="btn main" href="https://www.linkedin.com/in/carlos-henrique-calvo-martinez-044ab9124/">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/carlosMartinez93">GitHub</a>
+    </div>
+  </div>
+  <dl class="tools">
+    <div><dt>Modeling and SQL</dt><dd>dbt, BigQuery, DuckDB</dd></div>
+    <div><dt>Python</dt><dd>pandas, Plotly Dash, Streamlit</dd></div>
+    <div><dt>BI</dt><dd>Power BI, with DAX and star schemas</dd></div>
+    <div><dt>Automation</dt><dd>GitHub Actions, with tests on every pull request</dd></div>
+  </dl>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  // Position of each state on the tile map: [column, row]
+  const POS = {RR:[3,1],AP:[4,1],AM:[2,2],PA:[3,2],MA:[4,2],CE:[5,2],RN:[6,2],AC:[1,3],RO:[2,3],TO:[3,3],PI:[4,3],PE:[5,3],PB:[6,3],
+    MT:[2,4],GO:[3,4],BA:[4,4],SE:[5,4],AL:[6,4],MS:[2,5],DF:[3,5],MG:[4,5],ES:[5,5],PR:[2,6],SP:[3,6],RJ:[4,6],SC:[2,7],RS:[2,8]};
+
+  // Copy of the week of Dec 14, 2026. Shown if the live data does not load.
+  const SNAPSHOT = {AC:0.6571,AL:0.7562,AM:0.7072,BA:0.711,CE:0.7393,DF:0.6901,ES:0.7689,GO:0.6903,MA:0.8223,MG:0.6924,MS:0.6456,MT:0.6381,PA:0.7396,PB:0.7254,PE:0.7333,PI:0.7516,PR:0.6662,RJ:0.7572,RN:0.7663,RO:0.6888,RR:0.7094,RS:0.7821,SC:0.734,SE:0.7522,SP:0.6557,TO:0.7253};
+
+  function drawMap(ratios) {
+    $('map').replaceChildren(...Object.entries(POS).map(([uf, [c, r]]) => {
+      const box = document.createElement('div'), pct = document.createElement('small'), v = ratios[uf];
+      box.style.gridArea = `${r} / ${c}`;
+      box.className = v < 0.7 ? 'yes' : '';
+      // Rounds like the dashboard, but 69.9% must not read as 70% in a state where ethanol is the better buy
+      pct.textContent = v == null ? 'n/a' : (v < 0.7 ? Math.min(69, Math.round(v * 100)) : Math.round(v * 100)) + '%';
+      box.append(uf, pct);
+      return box;
+    }));
+    $('n').textContent = Object.values(ratios).filter(v => v < 0.7).length;
+  }
+  drawMap(SNAPSHOT);
+
+  const CMO = [3.0, 0.8, 0.9, 8.3, 1.3, 26.2, 77.6, 110.5, 366.4, 516.0, 152.2, 13.7];
+  $('cmo').innerHTML = CMO.map((v, i) =>
+    `<div class="${i === 9 ? 'on' : ''}"><b>${Math.round(v)}</b><i style="height:${v / 516 * 82}%"></i><span>${'JFMAMJJASOND'[i]}</span></div>`).join('');
+
+  $('taxi').innerHTML = [[2022, 36.8, 1.3, 38.1], [2023, 35.6, 1.0, 36.6], [2024, 35.6, 3.7, 39.3]].map(([y, m, a, t]) =>
+    `<div><p>${y}<span>${t.toFixed(1)} total, ${a.toFixed(1)} app-booked</span></p><div class="bar"><i style="width:${m / 39.3 * 100}%"></i><i style="width:${a / 39.3 * 100}%"></i></div></div>`).join('');
+
+  // Live data: the same files that feed the dashboard
+  fetch('https://carlosmartinez93.github.io/Fuel_Weather_ELT/data/v1/states.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(({ weeks, states }) => {
+      const last = weeks.length - 1;
+      const price = (uf, p) => states[uf]?.[p]?.median[last] ?? null;
+      const national = ['gasoline', 'ethanol', 'diesel_s10'].map(p => [p, price('BR', p)]);
+      const ratios = {};
+      for (const uf of Object.keys(POS)) {
+        const e = price(uf, 'ethanol'), g = price(uf, 'gasoline');
+        if (e && g) ratios[uf] = e / g;
+      }
+      if (national.some(([, v]) => v == null) || Object.keys(ratios).length < 20) return;
+      national.forEach(([p, v]) => { $(p).textContent = v.toFixed(2); });
+      drawMap(ratios);
+      const [y, m, d] = weeks[last].split('-').map(Number);
+      const week = `${MONTHS[m - 1]} ${d}, ${y}`;
+      document.querySelectorAll('.week').forEach(s => { s.textContent = week; });
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
