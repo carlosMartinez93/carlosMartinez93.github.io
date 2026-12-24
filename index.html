@@ -8,6 +8,10 @@
 <meta property="og:title" content="Carlos Martinez, Data Analyst">
 <meta property="og:description" content="Three case studies on public data about fuel, electricity and taxis, from raw source to recommendation.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://carlosmartinez93.github.io/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://carlosmartinez93.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc917'/%3E%3Cpath d='M7 25V15h4v10zm7 0V7h4v18zm7 0V11h4v14z' fill='%2316181d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,7 +164,7 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
       <a class="btn" href="https://github.com/carlosMartinez93">GitHub</a>
     </nav>
   </div>
-  <a class="totem" href="https://carlosmartinez93.github.io/Fuel_Weather_ELT/dashboard/" aria-label="Open the fuel price dashboard">
+  <a class="totem" href="https://carlosmartinez93.github.io/fuel-weather-ELT/dashboard/" aria-label="Open the fuel price dashboard">
     <div class="sign">
       <header>Median price in Brazil, R$ per liter</header>
       <dl>
@@ -189,16 +193,16 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
     <p>Drivers of flex-fuel cars should compare prices in their own state, because the national figure hides the difference. I would not use weekly rainfall to predict pump prices.</p></div>
     <p class="stack">Python, BigQuery, dbt and GitHub Actions</p>
     <div class="go">
-      <a class="btn" href="https://carlosmartinez93.github.io/Fuel_Weather_ELT/dashboard/">Open the dashboard</a>
-      <a href="https://github.com/carlosMartinez93/Fuel_Weather_ELT">Code on GitHub</a>
-      <a href="https://carlosmartinez93.github.io/Fuel_Weather_ELT/">dbt docs</a>
+      <a class="btn" href="https://carlosmartinez93.github.io/fuel-weather-ELT/dashboard/">Open the dashboard</a>
+      <a href="https://github.com/carlosMartinez93/fuel-weather-ELT">Code on GitHub</a>
+      <a href="https://carlosmartinez93.github.io/fuel-weather-ELT/">dbt docs</a>
     </div>
   </div>
   <figure class="fig">
     <figcaption>Ethanol price as a percentage of the gasoline price</figcaption>
     <div class="map" id="map"></div>
     <div class="key"><span class="y">Below 70%, ethanol is the better buy</span><span>70% or more</span></div>
-    <p class="src">ANP (Brazil's fuel regulator), week of <span class="week">Dec 14, 2026</span>. The 70% rule is an approximation and varies by car. n/a: no data that week.</p>
+    <p class="src">ANP (Brazil's fuel regulator), week of <span class="week">Dec 14, 2026</span>. The 70% rule is an approximation and varies by car. n/a: the ANP survey has no price for that state that week.</p>
   </figure>
 </div></section>
 
@@ -313,7 +317,7 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
     `<div><p>${y}<span>${t.toFixed(1)} total, ${a.toFixed(1)} app-booked</span></p><div class="bar"><i style="width:${m / 39.3 * 100}%"></i><i style="width:${a / 39.3 * 100}%"></i></div></div>`).join('');
 
   // Live data: the same files that feed the dashboard
-  fetch('https://carlosmartinez93.github.io/Fuel_Weather_ELT/data/v1/states.json')
+  fetch('https://carlosmartinez93.github.io/fuel-weather-ELT/data/v1/states.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(({ weeks, states }) => {
       const last = weeks.length - 1;
