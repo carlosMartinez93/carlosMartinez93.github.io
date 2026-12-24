@@ -6,7 +6,7 @@ My data portfolio: three case studies on public data, from raw source to recomme
 
 | Case | Data | Repository |
 |---|---|---|
-| Fuel prices in Brazil | ANP weekly survey | [Fuel_Weather_ELT](https://github.com/carlosMartinez93/Fuel_Weather_ELT) |
+| Fuel prices in Brazil | ANP weekly survey | [fuel-weather-ELT](https://github.com/carlosMartinez93/Fuel_Weather_ELT) |
 | Electricity cost in Brazil | ONS open data | [ons-energy-pipeline](https://github.com/carlosMartinez93/ons-energy-pipeline) |
 | New York yellow taxis | NYC TLC trip records | [nyc-taxi-analytics](https://github.com/carlosMartinez93/nyc-taxi-analytics) |
 
