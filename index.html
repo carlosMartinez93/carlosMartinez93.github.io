@@ -50,6 +50,20 @@ p{margin:0;max-width:62ch}
 .posts{display:flex;justify-content:space-between;padding-inline:44px}
 .posts i{width:26px;height:64px;background:var(--black)}
 
+.menu{position:sticky;top:0;z-index:5;background:var(--black);color:#fff}
+.menu .wrap{display:flex;align-items:center;gap:4px 28px;min-height:54px;overflow-x:auto;white-space:nowrap}
+.menu a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;line-height:44px}
+.menu a:hover{text-decoration:underline}
+.menu a.who{font-weight:900;margin-right:auto}
+.menu :focus-visible{outline-color:var(--yellow);outline-offset:-3px}
+.tops{border-bottom:2px solid var(--quiet)}
+.tops .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 48px;padding-block:36px}
+.tops a{display:block;text-decoration:none;color:var(--ink)}
+.tops b{display:block;color:var(--blue);font-size:clamp(40px,4.6vw,56px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.tops span{display:block;line-height:1.4;max-width:30ch}
+.tops a:hover span{text-decoration:underline}
+#top,.case,.about{scroll-margin-top:54px}
+
 .hero p.cert{font-size:17px;font-weight:800;line-height:1.35;margin-top:14px;margin-bottom:24px}
 
 .cv{padding-block:72px;border-top:2px solid var(--quiet)}
@@ -119,12 +133,23 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
   .hero .wrap{gap:0}.intro{padding-block:48px 0}.totem{justify-self:center;padding-top:40px}
   .case{padding-block:60px}.shots{margin-top:0}.shots div{grid-template-columns:minmax(0,1fr)}.case .wrap{gap:36px}.case:nth-of-type(even) .fig{order:0}
   .cols{height:250px}
+  .tops .wrap{grid-template-columns:minmax(0,1fr);padding-block:24px}
+  .tops a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}
+  .tops b{font-size:34px}.menu .wrap{gap:4px 20px}.menu a.who{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<nav class="menu" aria-label="Sections"><div class="wrap">
+  <a class="who" href="#top">Carlos Martinez</a>
+  <a href="#fuel">Fuel</a>
+  <a href="#energy">Energy</a>
+  <a href="#taxis">Taxis</a>
+  <a href="#about">About</a>
+  <a href="https://www.linkedin.com/in/carlos-henrique-calvo-martinez-044ab9124/">LinkedIn</a>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
   <div class="intro">
     <h1>Carlos Martinez, data analyst</h1>
     <p>I take public data from the source, model it, test it and turn it into a recommendation. I also say what the data cannot support.</p>
@@ -149,8 +174,14 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
   </a>
 </div></header>
 
-<main id="cases">
-<section class="case"><div class="wrap">
+<div class="tops" id="cases"><div class="wrap">
+  <a href="#fuel"><b class="n">9</b><span>states where ethanol beats gasoline this week</span></a>
+  <a href="#energy"><b>R$&nbsp;516</b><span>per MWh at the October 2024 power cost peak in Brazil’s Southeast</span></a>
+  <a href="#taxis"><b>+7.4%</b><span>more NYC yellow taxi trips in 2024, nearly all from app bookings</span></a>
+</div></div>
+
+<main>
+<section class="case" id="fuel"><div class="wrap">
   <div>
     <h2>Ethanol is the better buy in <span id="n">9</span> states this week</h2>
     <p class="lead">The dashboard tracks gasoline, ethanol and diesel in about 400 Brazilian cities. I also tested whether rainfall in sugarcane regions helps explain prices. Across 90 combinations of state, product and time lag, none held up after seasonal adjustment.</p>
@@ -171,7 +202,7 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
   </figure>
 </div></section>
 
-<section class="case"><div class="wrap">
+<section class="case" id="energy"><div class="wrap">
   <div>
     <h2>Power cost in Brazil’s Southeast went from R$&nbsp;1 to R$&nbsp;516 in 2024</h2>
     <p class="lead">The peak came in October, after months of low river inflow to the reservoirs. But October is not a rule: from 2021 to 2025, the most expensive month changed almost every year. What repeated in all five years was lower cost in the 5 AM to 1 PM hours and on Sundays.</p>
@@ -199,7 +230,7 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
   </div>
 </div></section>
 
-<section class="case"><div class="wrap">
+<section class="case" id="taxis"><div class="wrap">
   <div>
     <h2>Nearly all of NYC’s taxi growth came from app-booked trips</h2>
     <p class="lead">Yellow taxi trips rose 7.4% in 2024. Metered trips stayed flat (+0.1%), while app-booked trips with an upfront price went from 1.0 to 3.7 million. They arrive with no passenger count, so a common cleaning filter was erasing the whole channel.</p>
@@ -223,7 +254,7 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
 </div></div></section>
 </main>
 
-<footer class="about"><div class="wrap">
+<footer class="about" id="about"><div class="wrap">
   <div>
     <h2>An electrical engineer who moved into data</h2>
     <p class="lead">I have 4+ years of data work across finance, marketing and revenue operations. Because of my degree, energy is where I go deepest. I live in Rio de Janeiro.</p>
@@ -262,7 +293,8 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
       box.append(uf, pct);
       return box;
     }));
-    $('n').textContent = Object.values(ratios).filter(v => v < 0.7).length;
+    const count = Object.values(ratios).filter(v => v < 0.7).length;
+    document.querySelectorAll('#n, .n').forEach(e => { e.textContent = count; });
   }
   drawMap(SNAPSHOT);
 
