@@ -164,7 +164,7 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
       <a class="btn" href="https://github.com/carlosMartinez93">GitHub</a>
     </nav>
   </div>
-  <a class="totem" href="https://carlosmartinez93.github.io/fuel-weather-ELT/dashboard/" aria-label="Open the fuel price dashboard">
+  <a class="totem" href="https://carlosmartinez93.github.io/fuel-weather-elt/dashboard/" aria-label="Open the fuel price dashboard">
     <div class="sign">
       <header>Median price in Brazil, R$ per liter</header>
       <dl>
@@ -193,9 +193,9 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
     <p>Drivers of flex-fuel cars should compare prices in their own state, because the national figure hides the difference. I would not use weekly rainfall to predict pump prices.</p></div>
     <p class="stack">Python, BigQuery, dbt and GitHub Actions</p>
     <div class="go">
-      <a class="btn" href="https://carlosmartinez93.github.io/fuel-weather-ELT/dashboard/">Open the dashboard</a>
-      <a href="https://github.com/carlosMartinez93/fuel-weather-ELT">Code on GitHub</a>
-      <a href="https://carlosmartinez93.github.io/fuel-weather-ELT/">dbt docs</a>
+      <a class="btn" href="https://carlosmartinez93.github.io/fuel-weather-elt/dashboard/">Open the dashboard</a>
+      <a href="https://github.com/carlosMartinez93/fuel-weather-elt">Code on GitHub</a>
+      <a href="https://carlosmartinez93.github.io/fuel-weather-elt/">dbt docs</a>
     </div>
   </div>
   <figure class="fig">
@@ -317,7 +317,7 @@ figcaption{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:18px}
     `<div><p>${y}<span>${t.toFixed(1)} total, ${a.toFixed(1)} app-booked</span></p><div class="bar"><i style="width:${m / 39.3 * 100}%"></i><i style="width:${a / 39.3 * 100}%"></i></div></div>`).join('');
 
   // Live data: the same files that feed the dashboard
-  fetch('https://carlosmartinez93.github.io/fuel-weather-ELT/data/v1/states.json')
+  fetch('https://carlosmartinez93.github.io/fuel-weather-elt/data/v1/states.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(({ weeks, states }) => {
       const last = weeks.length - 1;
