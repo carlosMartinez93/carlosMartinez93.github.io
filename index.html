@@ -167,6 +167,9 @@ body{font-family:Archivo,Arial,sans-serif}
 .about{background:var(--tint);color:var(--ink)}
 @media(max-width:820px){.open{padding-block:36px}.open .wrap{grid-template-columns:minmax(0,1fr)}.top a:not(.act){display:none}.res{padding:22px 18px}}
 :root:root{--blue:#1748c9;--sky:#ffd84d;--tint:#fff6d1;--ink:#16181d;--black:#16181d}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;border:2px solid #fff;box-shadow:0 2px 10px #0004;opacity:0;visibility:hidden}
+.totop.on{opacity:1;visibility:visible}
+@media print{.totop{display:none}}
 </style></head><body>
 <nav class="top" aria-label="Sections"><div class="wrap"><b>Carlos Martinez</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a class="act" href="https://www.linkedin.com/in/carlos-henrique-calvo-martinez/">Message me</a></div></nav>
 <header class="open" id="top"><div class="wrap">
@@ -329,4 +332,6 @@ body{font-family:Archivo,Arial,sans-serif}
     .catch(() => {});
 }
 </script>
+<a class="totop" href="#" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<script>{const b=document.querySelector('.totop'),f=()=>b.classList.toggle('on',scrollY>innerHeight);addEventListener('scroll',f,{passive:true});f()}</script>
 </body></html>
